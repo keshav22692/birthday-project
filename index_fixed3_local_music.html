@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Nidhi 🎉</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --black: #080808;
+  --dark: #0f0f0f;
+  --white: #f0f0ee;
+  --dim: #444440;
+  --mid: #777772;
+  --orange: #e8732a;
+  --orange-dim: rgba(232,115,42,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+.hidden { display: none !important; }
+
+/* ══════════════════════
+   CANVAS + LANDING
+══════════════════════ */
+#landing {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+#bg-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.landing-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.landing-eyebrow {
+  font-size: 0.62rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.5s forwards;
+}
+
+.landing-title {
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.8s forwards;
+}
+
+.landing-title .outline {
+  -webkit-text-stroke: 1.5px rgba(240,240,238,0.2);
+  color: transparent;
+  display: block;
+}
+
+.landing-sub {
+  margin-top: 28px;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--mid);
+  letter-spacing: 0.04em;
+  max-width: 360px;
+  line-height: 1.6;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.1s forwards;
+}
+
+.btn-begin {
+  margin-top: 48px;
+  padding: 16px 52px;
+  background: var(--orange);
+  color: var(--black);
+  border: none;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.4s forwards;
+  position: relative;
+  overflow: hidden;
+}
+.btn-begin::after {
+  content: '→';
+  margin-left: 10px;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+.btn-begin:hover { background: #f0882f; transform: translateY(-2px); }
+
+/* passport stamp transition */
+.stamp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--black);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.stamp-overlay.show { opacity: 1; pointer-events: all; }
+.stamp-circle {
+  width: 200px; height: 200px;
+  border: 4px solid var(--orange);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0) rotate(-20deg);
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.stamp-overlay.show .stamp-circle {
+  transform: scale(1) rotate(-15deg);
+}
+.stamp-text {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+  text-align: center;
+}
+.stamp-emoji { font-size: 2.4rem; margin-bottom: 8px; }
+
+/* ══════════════════════
+   PASSWORD
+══════════════════════ */
+#password-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.pw-eyebrow {
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 32px;
+}
+.pw-title {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.pw-sub {
+  font-size: 0.82rem;
+  color: var(--mid);
+  margin-bottom: 48px;
+  letter-spacing: 0.03em;
+}
+.pw-field {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(240,240,238,0.15);
+  max-width: 300px;
+  margin: 0 auto 12px;
+  gap: 8px;
+}
+.pw-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 14px 0;
+  color: var(--white);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  outline: none;
+}
+.pw-input::placeholder { color: var(--dim); font-weight: 300; }
+.pw-btn {
+  background: none;
+  border: none;
+  color: var(--orange);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+  padding: 4px;
+}
+.pw-btn:hover { transform: translateX(4px); }
+.pw-error {
+  font-size: 0.7rem;
+  color: #e05555;
+  letter-spacing: 0.05em;
+  height: 16px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.pw-error.show { opacity: 1; }
+.pw-hint {
+  margin-top: 36px;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ══════════════════════
+   MAIN CONTENT
+══════════════════════ */
+#main { display: none; }
+#main.open { display: block; }
+
+.section {
+  padding: 100px 60px;
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(240,240,238,0.05);
+}
+
+.s-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 12px;
+}
+.s-title {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 60px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════
+   S1 — ABOUT YOU
+══════════════════════ */
+.icons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 2px;
+}
+.icon-card {
+  background: var(--dark);
+  border: 1px solid rgba(240,240,238,0.04);
+  padding: 32px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.icon-card:hover {
+  border-color: var(--orange);
+  background: rgba(232,115,42,0.05);
+}
+.icon-em { font-size: 2rem; margin-bottom: 12px; }
+.icon-name {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mid);
+  transition: color 0.2s;
+}
+.icon-card:hover .icon-name { color: var(--white); }
+.icon-popup {
+  position: absolute;
+  inset: 0;
+  background: var(--orange);
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.icon-card:hover .icon-popup { opacity: 1; }
+
+/* ══════════════════════
+   S2 — MUSIC
+══════════════════════ */
+.music-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.music-left {
+  background: var(--dark);
+  border: 1px solid rgba(240,240,238,0.04);
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.vinyl {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(#1a1a1a 0deg, #222 60deg, #1a1a1a 120deg, #222 180deg, #1a1a1a 240deg, #222 300deg, #1a1a1a 360deg);
+  border: 3px solid #333;
+  position: relative;
+  animation: spin 4s linear infinite;
+  margin-bottom: 32px;
+}
+.vinyl::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--orange);
+  transform: translate(-50%, -50%);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.music-quote {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+}
+.music-sub {
+  font-size: 0.72rem;
+  color: var(--mid);
+  letter-spacing: 0.05em;
+}
+.music-right {
+  background: var(--dark);
+  border: 1px solid rgba(240,240,238,0.04);
+  padding: 48px 40px;
+}
+.eq-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 80px;
+  margin-bottom: 32px;
+}
+.eq-bar {
+  flex: 1;
+  background: var(--orange);
+  border-radius: 2px 2px 0 0;
+  animation: eq linear infinite;
+}
+.eq-bar:nth-child(1){height:40%;animation-duration:0.8s}
+.eq-bar:nth-child(2){height:70%;animation-duration:0.6s}
+.eq-bar:nth-child(3){height:55%;animation-duration:1s}
+.eq-bar:nth-child(4){height:90%;animation-duration:0.7s}
+.eq-bar:nth-child(5){height:45%;animation-duration:0.9s}
+.eq-bar:nth-child(6){height:75%;animation-duration:0.65s}
+.eq-bar:nth-child(7){height:60%;animation-duration:0.85s}
+.eq-bar:nth-child(8){height:80%;animation-duration:0.75s}
+@keyframes eq {
+  0%,100%{transform:scaleY(0.3)}
+  50%{transform:scaleY(1)}
+}
+.fred-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 8px;
+}
+.fred-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.fred-sub {
+  font-size: 0.75rem;
+  color: var(--mid);
+  line-height: 1.6;
+}
+
+/* ══════════════════════
+   S3 — COFFEE
+══════════════════════ */
+.coffee-wrap {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+.coffee-mug {
+  flex-shrink: 0;
+  position: relative;
+  width: 100px;
+}
+.mug-svg { width: 100px; }
+.steam {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+.steam-line {
+  width: 2px;
+  height: 24px;
+  background: linear-gradient(to top, rgba(240,240,238,0.3), transparent);
+  border-radius: 2px;
+  animation: steam 1.5s ease-in-out infinite;
+}
+.steam-line:nth-child(2){animation-delay:0.3s;height:18px}
+.steam-line:nth-child(3){animation-delay:0.6s;height:22px}
+@keyframes steam{0%,100%{opacity:0.3;transform:translateY(0)}50%{opacity:0.8;transform:translateY(-8px)}}
+.coffee-text h3 {
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.coffee-text p {
+  font-size: 0.82rem;
+  color: var(--mid);
+  line-height: 1.7;
+  max-width: 380px;
+}
+
+/* ══════════════════════
+   S4 — PROTEIN BAR
+══════════════════════ */
+.protein-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  align-items: center;
+}
+.protein-left {
+  background: var(--dark);
+  border: 1px solid rgba(240,240,238,0.04);
+  padding: 48px 40px;
+}
+.protein-bar-anim {
+  width: 100%;
+  height: 48px;
+  background: #1a1a1a;
+  border: 1px solid rgba(240,240,238,0.08);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  position: relative;
+}
+.protein-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), #f09020);
+  width: 0%;
+  transition: width 2s ease;
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+}
+.protein-fill.charged { width: 87%; }
+.protein-fill-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--black);
+  white-space: nowrap;
+}
+.protein-lbl {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.protein-right {
+  background: var(--dark);
+  border: 1px solid rgba(240,240,238,0.04);
+  padding: 48px 40px;
+}
+.protein-right h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.protein-right p {
+  font-size: 0.78rem;
+  color: var(--mid);
+  line-height: 1.7;
+}
+.protein-tag {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 6px 14px;
+  border: 1px solid var(--orange);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+/* ══════════════════════
+   S5 — TRAVEL MEMORIES
+══════════════════════ */
+.polaroid-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+}
+.polaroid {
+  background: #f0f0ee;
+  padding: 14px 14px 48px;
+  width: 200px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  cursor: pointer;
+  transition: transform 0.3s;
+  transform: rotate(var(--rot, 0deg));
+  position: relative;
+}
+.polaroid:hover { transform: rotate(0deg) scale(1.05); z-index: 2; }
+.polaroid-img {
+  width: 100%;
+  aspect-ratio: 1;
+  background: #ccc;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+}
+.polaroid-img img { width: 100%; height: 100%; object-fit: cover; }
+.polaroid-caption {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 0.7rem;
+  color: #333;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.polaroid-story {
+  position: absolute;
+  inset: 0;
+  background: rgba(232,115,42,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.polaroid:hover .polaroid-story { opacity: 1; }
+.polaroid-story p {
+  font-size: 0.68rem;
+  color: var(--black);
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ══════════════════════
+   S6 — FUN FACTS
+══════════════════════ */
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2px;
+}
+.fact-card {
+  background: var(--dark);
+  border: 1px solid rgba(240,240,238,0.04);
+  padding: 36px 28px;
+}
+.fact-val {
+  font-size: clamp(2rem,5vw,3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--orange);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.fact-lbl {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.swear-card {
+  background: var(--dark);
+  border: 1px solid rgba(240,240,238,0.04);
+  padding: 36px 28px;
+  grid-column: span 2;
+}
+.swear-title {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 16px;
+}
+.swear-flags {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.swear-flag {
+  padding: 8px 16px;
+  border: 1px solid rgba(240,240,238,0.1);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: border-color 0.2s;
+}
+.swear-flag:hover { border-color: var(--orange); color: var(--orange); }
+
+/* ══════════════════════
+   S7 — FRED AGAIN
+══════════════════════ */
+.fred-section-wrap {
+  background: var(--dark);
+  border: 1px solid rgba(240,240,238,0.04);
+  padding: 64px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.fred-lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.light-beam {
+  position: absolute;
+  bottom: 0;
+  width: 3px;
+  height: 60%;
+  background: linear-gradient(to top, var(--orange), transparent);
+  opacity: 0;
+  transform-origin: bottom center;
+  animation: beam 3s ease-in-out infinite;
+}
+.light-beam:nth-child(1){left:20%;animation-delay:0s;transform:rotate(-15deg)}
+.light-beam:nth-child(2){left:40%;animation-delay:0.8s;transform:rotate(5deg)}
+.light-beam:nth-child(3){left:60%;animation-delay:1.6s;transform:rotate(-8deg)}
+.light-beam:nth-child(4){left:80%;animation-delay:2.4s;transform:rotate(12deg)}
+@keyframes beam{0%,100%{opacity:0}50%{opacity:0.3}}
+.ticket-wrap {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin-bottom: 40px;
+}
+.concert-ticket {
+  background: var(--black);
+  border: 1px solid rgba(240,240,238,0.1);
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+}
+.concert-ticket::before, .concert-ticket::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--black);
+  border: 1px solid rgba(240,240,238,0.1);
+  transform: translateY(-50%);
+}
+.concert-ticket::before { left: -8px; }
+.concert-ticket::after { right: -8px; }
+.ticket-left { border-right: 1px dashed rgba(240,240,238,0.1); padding-right: 24px; }
+.ticket-artist { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
+.ticket-name { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+.ticket-right { font-size: 0.65rem; color: var(--mid); letter-spacing: 0.05em; line-height: 1.8; }
+.fred-msg {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  max-width: 500px;
+  margin-bottom: 16px;
+}
+.fred-msg-sub { position: relative; z-index: 1; font-size: 0.78rem; color: var(--mid); }
+
+/* ══════════════════════
+   S8 — BIRTHDAY CAKE
+══════════════════════ */
+.cake-section {
+  text-align: center;
+  padding: 100px 60px;
+  border-top: 1px solid rgba(240,240,238,0.05);
+}
+.cake-wrap {
+  display: inline-block;
+  position: relative;
+  margin-bottom: 40px;
+  cursor: pointer;
+}
+.cake-em {
+  font-size: clamp(5rem, 15vw, 10rem);
+  display: block;
+  transition: transform 0.3s;
+  filter: drop-shadow(0 0 40px rgba(232,115,42,0.3));
+}
+.cake-wrap:hover .cake-em { transform: scale(1.05); }
+.candle-flames {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+}
+.flame {
+  width: 6px; height: 12px;
+  background: radial-gradient(ellipse, #fff 0%, var(--orange) 50%, transparent 100%);
+  border-radius: 50% 50% 20% 20%;
+  animation: flicker 0.5s ease-in-out infinite alternate;
+}
+.flame:nth-child(2){animation-delay:0.15s}
+.flame:nth-child(3){animation-delay:0.3s}
+@keyframes flicker{0%{transform:scaleY(1) scaleX(1)}100%{transform:scaleY(0.85) scaleX(1.1)}}
+.flame.out { display: none; }
+
+.cake-hobbies {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+.hobby-tag {
+  padding: 8px 16px;
+  border: 1px solid rgba(240,240,238,0.08);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mid);
+  transition: border-color 0.2s, color 0.2s;
+}
+.hobby-tag:hover { border-color: var(--orange); color: var(--orange); }
+
+.blow-btn {
+  padding: 14px 40px;
+  background: transparent;
+  border: 1px solid var(--orange);
+  color: var(--orange);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  margin-bottom: 16px;
+}
+.blow-btn:hover { background: var(--orange); color: var(--black); }
+.blow-hint { font-size: 0.65rem; color: var(--dim); letter-spacing: 0.05em; }
+
+/* confetti */
+.confetti-piece {
+  position: fixed;
+  top: -10px;
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+  pointer-events: none;
+  z-index: 999;
+}
+@keyframes confettiFall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ══════════════════════
+   FINAL
+══════════════════════ */
+.final-section {
+  padding: 100px 60px 120px;
+  border-top: 1px solid rgba(240,240,238,0.05);
+  max-width: 600px;
+  margin: 0 auto;
+}
+.final-heading {
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 48px;
+}
+.final-msg {
+  font-size: 0.9rem;
+  color: rgba(240,240,238,0.55);
+  line-height: 1.9;
+  font-weight: 300;
+  margin-bottom: 16px;
+}
+.final-highlight {
+  color: var(--white);
+  font-weight: 500;
+}
+.final-wishes {
+  margin: 40px 0;
+  padding: 32px 0;
+  border-top: 1px solid rgba(240,240,238,0.06);
+  border-bottom: 1px solid rgba(240,240,238,0.06);
+}
+.wish-item {
+  font-size: 0.85rem;
+  color: var(--mid);
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wish-item::before { content: '→'; color: var(--orange); font-size: 0.75rem; }
+.final-sig {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-top: 40px;
+}
+.final-em { font-size: 1rem; margin-top: 24px; display: block; }
+
+/* ══════════════════════
+   EASTER EGGS
+══════════════════════ */
+.plane-fly {
+  position: fixed;
+  font-size: 2rem;
+  top: 30%;
+  left: -80px;
+  pointer-events: none;
+  z-index: 999;
+  transition: none;
+}
+.plane-fly.flying {
+  animation: flyAcross 2.5s linear forwards;
+}
+@keyframes flyAcross { to { left: 110vw; } }
+
+/* ══════════════════════
+   RESPONSIVE
+══════════════════════ */
+@media(max-width:700px){
+  .section { padding: 70px 24px; }
+  .music-wrap, .protein-wrap { grid-template-columns: 1fr; }
+  .coffee-wrap { flex-direction: column; }
+  .swear-card { grid-column: span 1; }
+  .final-section { padding: 70px 24px 100px; }
+  .cake-section { padding: 70px 24px; }
+  .fred-section-wrap { padding: 40px 24px; }
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:0.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- ══ LANDING ══ -->
+<div id="landing">
+  <canvas id="bg-canvas"></canvas>
+  <div class="landing-content">
+    <h1 class="landing-title">
+      Happy Birthday<br>
+      <span class="landing-name">🎉 Nidhi 🎉</span>
+    </h1>
+    <p class="landing-sub">I Thought A Simple Birthday Message Wasn't Enough.</p>
+    <button class="btn-begin" onclick="beginJourney()">Begin Journey</button>
+  </div>
+</div>
+
+<!-- stamp overlay -->
+<div class="stamp-overlay hidden" id="stamp">
+  <div class="stamp-circle">
+    <div class="stamp-emoji">✈️</div>
+    <div class="stamp-text">Boarding<br>Pass<br>Issued</div>
+  </div>
+</div>
+
+<!-- ══ PASSWORD ══ -->
+<div id="password-page" class="hidden">
+  <p class="pw-eyebrow">🔐 Access required</p>
+  <h2 class="pw-title">Every friendship<br>has a beginning.<br>Do you remember<br>where ours started?</h2>
+  <p class="pw-sub">Enter the password to continue.</p>
+  <div class="pw-field">
+    <input class="pw-input" id="pw-input" type="text" placeholder="Password..." autocomplete="off"/>
+    <button class="pw-btn" onclick="checkPw()">→</button>
+  </div>
+  <p class="pw-error" id="pw-error">That's not it. Think harder. 😏</p>
+  <p class="pw-hint">Hint — where we first crossed paths</p>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div id="main">
+
+  <!-- S1: About You -->
+  <section class="section">
+    <p class="s-label">Section 01</p>
+    <h2 class="s-title">About You</h2>
+    <div class="icons-grid" id="icons-grid"></div>
+  </section>
+
+  <!-- S2: Music -->
+  <section class="section">
+    <p class="s-label">Section 02</p>
+    <h2 class="s-title">Music</h2>
+    <div class="music-wrap">
+      <div class="music-left">
+        <div class="vinyl"></div>
+        <div class="music-quote">"Music has a strange way of becoming memories."</div>
+        <div class="music-sub">Some artists. Some concerts. Some songs you can't forget.</div>
+      </div>
+      <div class="music-right">
+        <div class="eq-wrap">
+          <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+          <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+          <div class="eq-bar"></div><div class="eq-bar"></div>
+        </div>
+        <div class="fred-label">Artist</div>
+        <div class="fred-title">Fred again..</div>
+        <div class="fred-sub">Discovered. Discussed. Now coming to India.<br>December 2026.</div>
+
+        
+<div style="margin-top:24px">
+
+<audio id="fredPlayer" src="Fred_again.mp3"></audio>
+
+<button id="playFred"
+style="
+padding:12px 24px;
+background:#e8732a;
+color:#000;
+border:none;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+margin-bottom:14px;">
+▶ Play Fred again..
+</button>
+
+<br><br>
+
+<input
+type="range"
+id="fredProgress"
+value="0"
+min="0"
+max="100"
+style="width:100%;accent-color:#e8732a;">
+
+</div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- S3: Coffee -->
+  <section class="section">
+    <p class="s-label">Section 04</p>
+    <h2 class="s-title">Coffee Break</h2>
+    <div class="coffee-wrap">
+      <div class="coffee-mug">
+        <div class="steam">
+          <div class="steam-line"></div>
+          <div class="steam-line"></div>
+          <div class="steam-line"></div>
+        </div>
+        <svg class="mug-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="15" y="30" width="55" height="55" rx="4" stroke="#f0f0ee" stroke-width="2"/>
+          <path d="M70,45 Q90,45 90,60 Q90,75 70,75" stroke="#f0f0ee" stroke-width="2" fill="none"/>
+          <line x1="15" y1="45" x2="70" y2="45" stroke="#f0f0ee" stroke-width="1" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="coffee-text">
+        <h3>Recharge.<br>Then keep exploring.</h3>
+        <p>Kochi mein two shots of coffee. Cafes as office. "Lagta hai aaj system coffee pe hi run ho raha hai." Working from a beach cafe while the waves were right outside. Not bad.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4: Protein Bar -->
+  <section class="section">
+    <p class="s-label">Section 05</p>
+    <h2 class="s-title">Emergency<br>Energy Refill</h2>
+    <div class="protein-wrap">
+      <div class="protein-left">
+        <div class="protein-bar-anim">
+          <div class="protein-fill" id="protein-fill">
+            <span class="protein-fill-label">ENERGY LEVEL</span>
+          </div>
+        </div>
+        <div class="protein-lbl">Survival mode: activated</div>
+      </div>
+      <div class="protein-right">
+        <h3>Varkala.<br>One protein bar.<br>Whole day.</h3>
+        <p>"I am on a protein bar since morning." — said casually, after a passenger train nightmare, no water, tinnitus, and a cab ride that cost more than the train itself.</p>
+        <div class="protein-tag">Mission: Survived ✓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: Travel Memories -->
+  <section class="section">
+    <p class="s-label">Section 06</p>
+    <h2 class="s-title">Travel<br>Memories</h2>
+    <div class="polaroid-grid" id="polaroid-grid"></div>
+  </section>
+
+  <!-- S6: Fun Facts -->
+  <section class="section">
+    <p class="s-label">Section 07</p>
+    <h2 class="s-title">Fun Facts</h2>
+    <div class="facts-grid" id="facts-grid"></div>
+  </section>
+
+  <!-- S7: Fred Again -->
+  <section class="section">
+    <p class="s-label">Section 08</p>
+    <h2 class="s-title">Fred again..</h2>
+    <div class="fred-section-wrap">
+      <div class="fred-lights">
+        <div class="light-beam"></div><div class="light-beam"></div>
+        <div class="light-beam"></div><div class="light-beam"></div>
+      </div>
+      <div class="ticket-wrap">
+        <div class="concert-ticket">
+          <div class="ticket-left">
+            <div class="ticket-artist">Live in India</div>
+            <div class="ticket-name">Fred again..</div>
+          </div>
+          <div class="ticket-right">
+            December 2026<br>
+            3 tickets<br>
+            Bought from a highway ✓
+          </div>
+        </div>
+      </div>
+      <div class="fred-msg">"Hope this becomes one of your favourite memories this year."</div>
+      <div class="fred-msg-sub">Bola tha I'll give 110%. 🙂</div>
+    </div>
+  </section>
+
+  <!-- S8: Cake -->
+  <div class="cake-section">
+    <div class="cake-wrap" id="cake-wrap">
+      <div class="candle-flames" id="flames">
+        <div class="flame"></div>
+        <div class="flame"></div>
+        <div class="flame"></div>
+      </div>
+      <span class="cake-em">🎂</span>
+    </div>
+    <div class="cake-hobbies">
+      <span class="hobby-tag">✈️ Travel</span>
+      <span class="hobby-tag">🎧 EDM</span>
+      <span class="hobby-tag">☕ Coffee</span>
+      <span class="hobby-tag">🎤 Concerts</span>
+      <span class="hobby-tag">🌍 New Places</span>
+      <span class="hobby-tag">🧳 Adventure</span>
+    </div>
+    <button class="blow-btn" onclick="blowCandles()">Blow Candle 🕯️</button>
+    <p class="blow-hint">or just click</p>
+  </div>
+
+  <!-- Final -->
+  <div class="final-section">
+    <div class="final-heading">Happy<br>Birthday<br>Nidhi.</div>
+    <p class="final-msg">I started working on this quite some time ago. It just wasn't ready yesterday.</p>
+    <p class="final-msg">When we realised your birthday was actually on the 5th, I suddenly had one more day to finish the last part. So... <span class="final-highlight">this became the "new type of birthday wish" I promised. 🙂</span></p>
+    <div class="final-wishes">
+      <div class="wish-item">More music</div>
+      <div class="wish-item">More travel</div>
+      <div class="wish-item">More coffee</div>
+      <div class="wish-item">More unforgettable memories</div>
+      <div class="wish-item">Lots of reasons to smile</div>
+    </div>
+    <p class="final-msg">Enjoy your day.</p>
+    <span class="final-em">🙂</span>
+    <p class="final-sig">Made with lots of debugging, too much coffee, and 110% effort. — Keshav</p>
+  </div>
+
+</div>
+
+<!-- Easter egg plane -->
+<div class="plane-fly" id="plane-fly">✈️</div>
+
+<script>
+// ── STARS CANVAS ──
+(function(){
+  const c=document.getElementById('bg-canvas'),ctx=c.getContext('2d');
+  let stars=[], W, H;
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  function init(){
+    resize();
+    stars=Array.from({length:160},()=>({
+      x:Math.random()*W, y:Math.random()*H,
+      r:Math.random()*1.3+0.2,
+      alpha:Math.random()*0.5+0.1,
+      speed:Math.random()*0.3+0.05,
+      dir:Math.random()>.5?1:-1
+    }));
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    stars.forEach(s=>{
+      s.alpha+=s.speed*0.006*s.dir;
+      if(s.alpha>=0.7||s.alpha<=0.05)s.dir*=-1;
+      ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,255,245,${s.alpha})`;ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',resize);
+  init();draw();
+})();
+
+// ── LANDING → PASSWORD ──
+function beginJourney(){
+  const stamp=document.getElementById('stamp');
+  stamp.classList.remove('hidden');stamp.classList.add('show');
+  setTimeout(()=>{
+    stamp.classList.remove('show');
+    setTimeout(()=>{
+      stamp.classList.add('hidden');
+      document.getElementById('landing').classList.add('hidden');
+      document.getElementById('password-page').classList.remove('hidden');
+      setTimeout(()=>document.getElementById('pw-input').focus(),50);
+    },300);
+  },1800);
+}
+
+// ── PASSWORD ──
+function checkPw(){
+  const v=document.getElementById('pw-input').value.trim().toLowerCase();
+  if(['reddit','asindia','as india','r/asindia'].includes(v)){
+    document.getElementById('password-page').classList.add('hidden');
+    document.getElementById('main').classList.add('open');
+    buildAll();
+  } else {
+    const e=document.getElementById('pw-error');
+    e.classList.add('show');
+    document.getElementById('pw-input').value='';
+    setTimeout(()=>e.classList.remove('show'),2200);
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'){
+    const pp=document.getElementById('password-page');
+    if(!pp.classList.contains('hidden'))checkPw();
+  }
+});
+
+// ── DATA ──
+const icons=[
+  {em:'✈️', name:'Travel', card:'New places. New people. New stories. Solo trips that somehow always become adventures.'},
+  {em:'☕', name:'Coffee', card:'Two shots. Beach cafe. System running on coffee only. Non-negotiable.'},
+  {em:'🎧', name:'EDM', card:'Eric Prydz. lollapalooza.Fred again.. Equalizer always up. Concert energy all year.'},
+  {em:'🌍', name:'New Places', card:'Kochi. Varkala. Munar. Bangalore. Mumbai The list keeps growing.'},
+  {em:'🧳', name:'Solo Adventure', card:'Packs light. Figures it out. Gets on the wrong train occasionally. Worth it.'},
+  {em:'🎤', name:'Concerts', card:'2 festivals. A few events. Eric Prydz live. Fred again.. coming December 2026.'},
+  {em:'🍫', name:'Protein Bar', card:'Emergency ration. Varkala survival kit. Poora din protein bar pe. Legend status.'},
+  {em:'🎵', name:'Fred again..', card:'Discovered. Discussed for hours. December 2026 is now a date on the calendar.'},
+];
+
+const pins=[
+  {label:'Delhi', x:'62%', y:'32%', note:'Home base'},
+  {label:'Mumbai', x:'59%', y:'40%', note:'Lollapalooza 2026'},
+  {label:'Bengaluru', x:'61%', y:'47%', note:'Post-Lolla. Considering moving.'},
+  {label:'Kochi / Varkala', x:'61%', y:'50%', note:'Solo trip. 4:30am arrival. Protein bar day.'},
+  {label:'Venice', x:'47%', y:'26%', note:'Photo trip. Investigation: closed. 🫡'},
+];
+
+const polaroids = [
+{
+    img: "images/kochi.jpeg",
+    caption: "Kochi,",
+    story: "I am walkin towards the beach. Enjoying the morning bliss less people less hassle god damn it this what I have missed for mornings.",
+    rot: "-3deg"
+},
+{
+    img: "images/train.jpeg",
+    caption: "Worst misery the train journey.,",
+    story: "₹95 ticket. Standing. No water. No seat. Got off early. ₹1000 cab to fix it. .",
+    rot: "-3deg"
+},
+{
+    img: "images/Varkala.jpeg",
+    caption: "Varkala,",
+    story: "Close. This is the beach tho, from cliff .",
+    rot: "-3deg"
+},
+{
+    img: "images/Closure tree.jpeg",
+    caption: "Closure tree.,",
+    story: " Indian voodoo. And that I have hung my ex situationships here. .",
+    rot: "-3deg"
+},
+{
+    img: "images/munnar.jpeg",
+    caption: "Munnar,",
+    story: "It's still a hell but with a view .",
+    rot: "-3deg"
+}
+];
+const facts=[
+  {val:'2', lbl:'Festivals attended'},
+  {val:'1', lbl:'Decade without sunrise'},
+  {val:'3', lbl:'Fred tickets secured'},
+  {val:'2300+', lbl:'reddit Messages'},
+];
+
+// ── BUILD ──
+function buildAll(){
+  // Icons
+  const ig=document.getElementById('icons-grid');
+  icons.forEach(ic=>{
+    const d=document.createElement('div');d.className='icon-card';
+    d.innerHTML=`<div class="icon-em">${ic.em}</div><div class="icon-name">${ic.name}</div><div class="icon-popup">${ic.card}</div>`;
+    ig.appendChild(d);
+  });
+
+  // Polaroids
+  const pg=document.getElementById('polaroid-grid');
+  polaroids.forEach(p=>{
+    const pol=document.createElement('div');
+    pol.className='polaroid';pol.style.setProperty('--rot',p.rot);
+   pol.innerHTML = `
+<div class="polaroid-img">
+    <img src="${p.img}" alt="${p.caption}">
+</div>
+<div class="polaroid-caption">${p.caption}</div>
+<div class="polaroid-story">
+    <p>${p.story}</p>
+</div>
+`;
+
+    pg.appendChild(pol);
+  });
+
+  // Facts
+  const fg=document.getElementById('facts-grid');
+  facts.forEach(f=>{
+    const d=document.createElement('div');d.className='fact-card';
+    d.innerHTML=`<div class="fact-val">${f.val}</div><div class="fact-lbl">${f.lbl}</div>`;
+    fg.appendChild(d);
+  });
+  // Swear card
+  const sw=document.createElement('div');sw.className='swear-card';
+  sw.innerHTML=`<div class="swear-title">Swears in</div><div class="swear-flags"><div class="swear-flag">🇬🇧 English</div><div class="swear-flag">🇫🇷 French</div><div class="swear-flag">🇮🇳 Hindi</div></div>`;
+  fg.appendChild(sw);
+
+  // Protein bar animation
+ setTimeout(() => {
+    document.getElementById('protein-fill').classList.add('charged');
+}, 600);
+
+}
+
+// ── CANDLES ──
+function blowCandles(){
+  document.querySelectorAll('.flame').forEach(f=>f.classList.add('out'));
+  launchConfetti();
+}
+function launchConfetti(){
+  const colors=['#e8732a','#f09020','#f0f0ee','#c8a84b','#888882'];
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    el.className='confetti-piece';
+    el.style.left=Math.random()*100+'vw';
+    el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.animationDuration=(Math.random()*2+1.5)+'s';
+    el.style.animationDelay=(Math.random()*0.5)+'s';
+    el.style.transform=`rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),4000);
+  }
+}
+
+// ── EASTER EGGS ──
+// Airplane click on ✈️ icons
+document.addEventListener('click',e=>{
+  if(e.target.textContent==='✈️'){
+    const plane=document.getElementById('plane-fly');
+    plane.classList.remove('flying');
+    void plane.offsetWidth;
+    plane.style.top=(Math.random()*60+10)+'%';
+    plane.classList.add('flying');
+  }
+});
+
+// Coffee double click
+document.addEventListener('dblclick',e=>{
+  if(e.target.closest('.coffee-mug')){
+    const mug=e.target.closest('.coffee-mug');
+    mug.style.transform='rotate(90deg)';
+    mug.style.transition='transform 0.3s';
+    setTimeout(()=>{mug.style.transform='';},800);
+  }
+});
+
+// Konami code
+let konamiSeq=[];
+const konamiCode=[38,38,40,40,37,39,37,39,66,65];
+document.addEventListener('keydown',e=>{
+  konamiSeq.push(e.keyCode);
+  if(konamiSeq.length>10)konamiSeq.shift();
+  if(JSON.stringify(konamiSeq)===JSON.stringify(konamiCode)){
+    launchConfetti();
+    konamiSeq=[];
+  }
+});
+
+// Local Fred player
+const player=document.getElementById("fredPlayer");
+if(player){
+const btn=document.getElementById("playFred");
+const progress=document.getElementById("fredProgress");
+
+btn.onclick=()=>{
+ if(player.paused){
+   player.play();
+   btn.innerHTML="⏸ Pause";
+ }else{
+   player.pause();
+   btn.innerHTML="▶ Play Fred again..";
+ }
+};
+
+player.addEventListener("timeupdate",()=>{
+ progress.value=(player.currentTime/player.duration)*100||0;
+});
+
+progress.addEventListener("input",()=>{
+ if(player.duration){
+   player.currentTime=(progress.value/100)*player.duration;
+ }
+});
+
+player.addEventListener("ended",()=>{
+ btn.innerHTML="▶ Play Fred again..";
+});
+}
+
+</script>
+</body>
+</html>
